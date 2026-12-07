@@ -70,12 +70,12 @@ Compatible with [todo-md](https://github.com/todo-md/todo-md), [todomd](https://
 -->
 
 ## Done
+<!-- todo-archive: high-water=t1504; older done/declined entries are in todo/done/YYYY-MM.md (GH#41532) -->
 
 <!--TOON:done[1]{id,desc,owner,tags,est,actual,logged,started,completed,status}:
 t001,Audit README.md — ensure content accurately describes site purpose and links to main repo and has correct install/usage instructions,marcus,docs audit,~15m,~15m,2026-03-01,,2026-03-01,done
 -->
 
-- [x] t001 Audit README.md — ensure content accurately describes the site purpose, links to the main aidevops repo correctly, and has correct install/usage instructions. #docs #audit ref:GH#1 logged:2026-03-01 completed:2026-03-01
 
 ## Declined
 
@@ -96,7 +96,6 @@ t001,Audit README.md — ensure content accurately describes site purpose and li
 1,0,0,0,0,1,0,~15m,~15m
 -->
 
-- [x] t1504 Add --dir flag to issue-sync-helper.sh to prevent cross-repo TODO.md contamination ref:GH#2919 verified:2026-04-25 completed:2026-07-03
 
 - [ ] t8182 fix admin users Load more rows repeat clicks #auto-dispatch #bug ref:GH#8287
 
