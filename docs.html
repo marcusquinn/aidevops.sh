@@ -157,6 +157,36 @@ runtime hooks or compaction changes.</li>
 <p>The “100x more capable” goal is an ambition to substantiate, not a guaranteed or
 measured result. The canonical purpose and decision criteria are in
 <a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/aidevops/purpose.md"><code>.agents/aidevops/purpose.md</code></a>.</p>
+<h2>Upgrading</h2>
+<p>Most updates deploy automatically via the background auto-updater (every 10
+minutes) or on demand with <code>aidevops update</code>. Check status anytime with
+<code>aidevops auto-update status</code>.</p>
+<ul>
+<li><p><strong>When auto-update pauses for the source-access broker (<code>deploy_refused</code> / exit 78):</strong>
+Security releases that update the root-owned source-access broker
+(<code>source-access-helper.py</code>) cannot be applied unattended by design. When
+session startup prints <code>AUTO_UPDATE_DEPLOY_REFUSED</code> (or <code>aidevops auto-update status</code>
+reports <code>deploy_refused</code>), run once in an interactive terminal:</p>
+<pre><code class="language-bash">aidevops update
+aidevops setup --scope source-access
+</code></pre>
+<p>Approve the <code>sudo</code> prompt to reconcile the installed broker; automatic updates
+resume immediately afterward.</p>
+</li>
+<li><p><strong>Upgrading from OpenCode 1.x to OpenCode 2.x (default runtime):</strong>
+<code>aidevops update</code> installs <code>opencode2</code> alongside V1 <code>opencode</code>, unifies V1
+and V2 onto the single <code>.lock.d</code>-locked <code>~/.aidevops/oauth-pool.json</code>, seeds
+V2 model preferences, and migrates static V1 <code>type: &quot;api&quot;</code> keys into a running
+<code>opencode2</code> service automatically. Inspect or run optional migrations anytime:</p>
+<pre><code class="language-bash">aidevops opencode-runtime status
+aidevops opencode-runtime migrate-credentials --dry-run
+aidevops opencode-runtime migrate-mcp --dry-run
+aidevops opencode-runtime migrate-history --dry-run
+</code></pre>
+<p>To roll back temporarily, set <code>AIDEVOPS_OPENCODE_PROFILE=v1</code> or run
+<code>aidevops opencode-runtime use-stable</code>.</p>
+</li>
+</ul>
 <h2>Quick Setup</h2>
 <p>New to aidevops? Work through these six steps once, in order, so nothing is
 missed. Commands are safe to rerun. For a guided version, type <code>/onboarding</code> in
@@ -170,13 +200,14 @@ OpenCode, and offers optional tools. Accept <strong>Tabby</strong> when offered.
 methods: <a href="#installation">Installation</a>. Check the result with
 <code>aidevops status</code>; <code>aidevops doctor --fix</code> resolves duplicate installs and PATH
 conflicts.</p>
-<p><strong>OpenCode version:</strong> aidevops supports OpenCode 1 as the stable default.
-OpenCode 2 is a preview. Setup installs it as a separate <code>opencode2</code> command,
-so you can try it without replacing <code>opencode</code>. Don&#39;t install OpenCode with
-<code>brew install opencode</code>, because Homebrew&#39;s formula now installs OpenCode 2.
-<code>aidevops opencode-runtime status</code> shows which version <code>opencode</code> runs.
-<code>aidevops opencode-runtime use-stable</code> switches an OpenCode 2 install back to
-OpenCode 1 and keeps a backup of your OpenCode data.</p>
+<p><strong>OpenCode version:</strong> aidevops defaults to OpenCode 2 (<code>opencode2</code>), installed
+in an isolated runtime alongside OpenCode 1 (<code>opencode</code>) as the rollback binary.
+<code>aidevops opencode</code> (used by Tabby profiles) routes to <code>opencode2</code> once V2 auth
+and model configuration are ready. Don&#39;t install OpenCode with
+<code>brew install opencode</code>, because Homebrew&#39;s formula replaces the global V1
+rollback binary. <code>aidevops opencode-runtime status</code> shows active runtime and
+provider parity; <code>aidevops opencode-runtime use-stable</code> switches back to
+OpenCode 1 while keeping a backup of your data.</p>
 <h3>2. Open Tabby and start OpenCode</h3>
 <pre><code class="language-bash">brew install --cask tabby   # macOS, only if you skipped Tabby during setup
 aidevops tabby sync         # one Tabby profile per registered project
