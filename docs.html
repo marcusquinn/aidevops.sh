@@ -470,6 +470,10 @@ TOON registries, compact terminal summaries, exact code search, context
 bundles, prompt caching, and compaction checkpoints reduce unnecessary context
 without hiding required evidence. Model comparisons and sealed historical replay
 can inform routing, but cannot silently rewrite production policy.</p>
+<p>Run <code>~/.aidevops/agents/scripts/observability-helper.sh efficiency --days 1</code>
+for a <a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/reference/observability.md">local usage and memory report</a>.
+Add <code>--learning</code> to check retained signals for repeated corrections without
+publishing conversations or calling a model.</p>
 <p>OpenCode defaults resolved models with larger windows to a ~240K usable-input
 compaction budget, without expanding smaller native windows or overriding
 explicit per-model context/input limits. GPT-6.1 Sol/Terra, GPT-6 Sol/Luna and
