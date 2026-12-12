@@ -482,9 +482,15 @@ Worker dispatch retains priority-first routing by default. Operators can opt
 individual tiers into provider-level round-robin in the custom model routing
 table; model pins, retries and provider health gates remain unchanged.</p>
 <h2>Primary Agents</h2>
-<p>Build+ is the default for development, systems, and applications. Domain
-primaries add focused judgement while retaining the same applicable safety,
-authority, and verification boundaries.</p>
+<p>Build+ is the default interactive coordinator across domains: describe the goal
+without selecting a specialist first. It discovers canonical domain guides on
+demand while retaining the same safety, authority and verification boundaries.
+Specialist primaries remain registered for directly dispatched workers. In
+OpenCode they are hidden from the default picker; set
+<code>AIDEVOPS_SPECIALIST_VISIBILITY=show</code> during configuration generation and host
+launch to restore them. Unset it and regenerate to return to the default.
+Restart the host after configuration changes. Operator profiles are preserved.
+See <a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/reference/interactive-capabilities.md">interactive capabilities</a>.</p>
 <table>
 <thead>
 <tr>
@@ -562,8 +568,8 @@ authority, and verification boundaries.</p>
 </tr>
 </tbody></table>
 <p>Specialists under <code>.agents/tools/</code>, <code>.agents/services/</code>, <code>.agents/workflows/</code>,
-and <code>.agents/reference/</code> are loaded on demand. Use <code>/skills recommend &quot;TASK&quot;</code> or
-the OpenCode agent picker rather than memorising the catalogue.</p>
+and <code>.agents/reference/</code> are loaded on demand. Describe the task to Build+ or use
+<code>/skills recommend &quot;TASK&quot;</code> rather than memorising the catalogue.</p>
 <h2>Domain Coverage</h2>
 <table>
 <thead>
