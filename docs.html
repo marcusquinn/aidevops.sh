@@ -404,7 +404,7 @@ rather than pretending unavailable tooling worked.</p>
 <h2>How Work Gets Done</h2>
 <pre><code class="language-text">User intent
    ↓
-Build+ or a domain primary
+Build+ (interactive) or a directly assigned worker
    ↓
 Focused guidance + capability-readiness check
    ↓
@@ -482,11 +482,11 @@ Worker dispatch retains priority-first routing by default. Operators can opt
 individual tiers into provider-level round-robin in the custom model routing
 table; model pins, retries and provider health gates remain unchanged.</p>
 <h2>Primary Agents</h2>
-<p>Build+ is the default interactive coordinator across domains: describe the goal
-without selecting a specialist first. It discovers canonical domain guides on
-demand while retaining the same safety, authority and verification boundaries.
-Specialist primaries remain registered for directly dispatched workers. In
-OpenCode they are hidden from the default picker; set
+<p>Start with <strong>Build+</strong> and describe the outcome. You don&#39;t need to choose a
+domain first. For example, ask for an SEO audit and a browser check in the
+same session. Build+ reads the relevant guides and keeps responsibility for
+the result. Unattended jobs can still start directly with a specialist.</p>
+<p>OpenCode hides managed specialists from the default picker. Set
 <code>AIDEVOPS_SPECIALIST_VISIBILITY=show</code> during configuration generation and host
 launch to restore them. Unset it and regenerate to return to the default.
 Restart the host after configuration changes. Operator profiles are preserved.
@@ -567,9 +567,11 @@ See <a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/reference
 <td>Editing, compositing, grading, animation, source projects, and verified delivery</td>
 </tr>
 </tbody></table>
-<p>Specialists under <code>.agents/tools/</code>, <code>.agents/services/</code>, <code>.agents/workflows/</code>,
-and <code>.agents/reference/</code> are loaded on demand. Describe the task to Build+ or use
-<code>/skills recommend &quot;TASK&quot;</code> rather than memorising the catalogue.</p>
+<p>Explore guides with <code>~/.aidevops/agents/scripts/subagent-index-helper.sh profiles</code>
+or add a term such as <code>audio</code> to see matching routes. You can also use
+<code>/skills recommend &quot;TASK&quot;</code>. Tools, services and
+workflows load on demand. For the optional expanded OpenCode selector, see
+<a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/tools/opencode/opencode.md#maintaining-agent-parity">agent configuration</a>.</p>
 <h2>Domain Coverage</h2>
 <table>
 <thead>
@@ -869,8 +871,8 @@ then check initialized projects for framework and template drift.</p>
 </tr>
 </tbody></table>
 <p>Runtime command names may be namespaced, such as <code>/aidevops-full-loop</code>, where a
-client reserves or groups slash commands differently. OpenCode exposes main
-agents in its agent picker.</p>
+client reserves or groups slash commands differently. OpenCode shows Build+
+by default alongside any personal agents and host controls.</p>
 <h2>Configuration</h2>
 <table>
 <thead>
