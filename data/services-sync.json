@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "upstream_repo": "marcusquinn/aidevops",
-  "baseline_commit": "f023fd216a92f082807c6eab8e9f1934543a8c86",
+  "baseline_commit": "2c017ae53341036fc6237d07699d179ae461d16b",
   "candidate_prefixes": [".agents/services/", ".agents/tools/"],
   "services": {
     "OpenAI": [], "Anthropic Claude": [], "OpenCode Zen": [], "OpenCode Go": [], "NanoGPT": [], "Cloudflare Workers AI": [], "Together AI": [], "Fireworks AI": [], "NVIDIA Cloud": [], "NEAR AI Cloud": [], "Hugging Face": [], "Llama.cpp": [], "Runpod": [".agents/tools/infrastructure/runpod.md"], "SaladCloud": [".agents/tools/infrastructure/saladcloud.md"],
@@ -39,11 +39,17 @@
     "LibPDF": [], "MinerU": [], "Unstract": [], "GLM-OCR": [],
     "PostHog": [], "Google Analytics": [], "LangWatch": [], "PageSpeed Insights": [], "Lighthouse": [], "WebPageTest": [], "Updown.io": [".agents/services/monitoring/updown.md"],
     "Playwright": [], "Stagehand": [], "Crawl4AI": [], "Chrome DevTools": [], "mkcert": [], "macOS Automator": [],
-    "Buzz": [".agents/tools/ai-assistants/buzz-team-interface.md"], "Slack": [], "Discord": [], "Microsoft Teams": [], "Google Chat": [], "Nextcloud Talk": [], "Matrix": [], "Matterbridge": [],
+    "Buzz": [".agents/tools/ai-assistants/buzz-team-interface.md"], "Slack": [], "Discord": [], "Microsoft Teams": [], "Google Chat": [], "Nextcloud Talk": [".agents/services/communications/chat-agent.md"], "Matrix": [], "Matterbridge": [],
     "Telegram": [], "WhatsApp": [], "Signal": [], "iMessage": [], "SimpleX Chat": [], "XMTP": [], "Convos": [], "Nostr": [], "Bitchat": [], "Urbit": [],
     "Twilio": [], "Telfon": [], "Speech-to-Speech": [], "Pipecat": []
   },
   "acknowledged": {
+    ".agents/services/banking/revolut.md": "Read-only bookkeeping export integration; banking providers are not listed on the site services grid.",
+    ".agents/services/banking/wise.md": "Read-only bookkeeping export integration; banking providers are not listed on the site services grid.",
+    ".agents/services/hosting/porkbun.md": "Domain registrar integration; registrars are not yet listed on the site services grid.",
+    ".agents/services/payments/paypal.md": "Read-only reporting export for bookkeeping; payment providers are not listed on the site services grid.",
+    ".agents/tools/ai-assistants/antigravity.md": "AI assistant runtime guidance, not a separate service integration.",
+    ".agents/tools/terminal/optimise-cpu.md": "Local CPU diagnostics workflow, not a service integration.",
     ".agents/tools/browser/opencode-browse.md": "Interactive-only browse extension workflow for the user's own browser, not a separate service; Chrome DevTools and Playwright are already listed.",
     ".agents/tools/containers/disposable-resources.md": "Disposable-resource lifecycle guidance, not a separate service.",
     ".agents/tools/credentials/credential-inventory.md": "Credential inventory workflow, not a service integration.",
