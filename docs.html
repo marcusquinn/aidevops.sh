@@ -116,10 +116,10 @@
 <p><strong><a href="https://aidevops.sh">aidevops.sh</a></strong> is a free, open-source AI DevOps
 framework and multi-harness operating layer — shipping a native
 <a href="https://opencode.ai/">OpenCode</a> plugin alongside first-class integrations for
-Google Antigravity, Claude Code, Codex CLI, Cursor, Gemini CLI, and 10+ other
-AI coding harnesses. It carries work from intent to a verified outcome across
-software development, infrastructure, security, business, marketing, SEO/GEO,
-research, and creative production.</p>
+Google Antigravity, Claude Code, Codex CLI, Grok Build (formerly Cursor),
+Gemini CLI, and 10+ other AI coding harnesses. It carries work from intent to a
+verified outcome across software development, infrastructure, security, business,
+marketing, SEO/GEO, research, and creative production.</p>
 <p>AI coding assistants generate diffs and plans quickly, yet shipping reliable
 work still stalls in the gap between a plausible answer and work that is
 verified, safe, and worth the cost. aidevops is a collaborative,
@@ -190,7 +190,7 @@ repositories, and domains.</p>
 <tbody><tr>
 <td><strong>Harness lock-in</strong></td>
 <td>Rules, prompts, and hooks belong to one client and break when you switch tools</td>
-<td>Shared operating layer across OpenCode, Antigravity, Claude Code, Codex CLI, Cursor, Gemini CLI, and 10+ runtimes</td>
+<td>Shared operating layer across OpenCode, Antigravity, Claude Code, Codex CLI, Grok Build (formerly Cursor), Devin Desktop (formerly Windsurf), Gemini CLI, and 10+ runtimes</td>
 </tr>
 <tr>
 <td><strong>Where work lives</strong></td>
@@ -265,13 +265,13 @@ conflicts.</p>
 <h4>2. Open your AI harness</h4>
 <p>Launch your preferred terminal harness with the <strong>Build+</strong> coordinator:</p>
 <pre><code class="language-bash">aidevops opencode       # Recommended — full native plugin, MCP filtering, and session bus
-aidevops antigravity    # Google Antigravity CLI (or open Antigravity App directly)
+aidevops agy            # Google Antigravity CLI (alias: aidevops antigravity; or open Antigravity App)
 aidevops claude         # Claude Code with Build+ guidance and safety hooks
 aidevops codex          # Codex CLI with Build+ guidance and native skills
 </code></pre>
-<p>If you use <strong>Antigravity App</strong>, <strong>Cursor</strong>, or <strong>Windsurf</strong>, open your project
-folder in the app directly — setup has already registered aidevops in your user
-config.</p>
+<p>If you use <strong>Antigravity App</strong>, <strong>Grok Build</strong> (formerly Cursor), or <strong>Devin
+Desktop</strong> (formerly Windsurf), open your project folder in the app directly —
+setup has already registered aidevops in your user config.</p>
 <h4>3. Run <code>/onboarding</code> and describe your first outcome</h4>
 <p>Inside an AI session, run <code>/onboarding</code>. The wizard checks your familiarity with
 Git, terminals, API keys, and hosting, then walks through only the accounts and
@@ -296,7 +296,7 @@ opencode auth login                          # choose &quot;OpenCode Go&quot; or
 aidevops model-accounts-pool add anthropic   # Claude Pro/Max
 aidevops model-accounts-pool add openai      # ChatGPT Plus/Pro
 aidevops model-accounts-pool add google      # Google AI Pro/Ultra/Workspace
-aidevops model-accounts-pool add cursor      # Cursor Pro
+aidevops model-accounts-pool add cursor      # Grok Build (formerly Cursor) Pro
 
 aidevops model-accounts-pool status          # pool health
 aidevops model-accounts-pool check           # live token test
@@ -379,7 +379,7 @@ or <code>--native</code> immediately after the runtime name to pass through unto
 </tr>
 <tr>
 <td><strong>Google Antigravity</strong> (<code>agy</code> CLI &amp; App)</td>
-<td><code>aidevops antigravity</code> (or <code>agy</code>), Antigravity App</td>
+<td><code>aidevops agy</code> (or <code>antigravity</code>), Antigravity App</td>
 <td>Native plugin (<code>~/.gemini/config/plugins/aidevops/</code>): always-on &amp; contextual rules, <code>aidevops-build-plus</code> main agent + specialist subagents, explicit <code>/aidevops:aidevops-*</code> skills, <code>SessionStart</code>/<code>PreInvocation</code>/<code>PreToolUse</code>/<code>Stop</code> safety hooks, shared <code>aidevops sessions</code> bus with OpenCode (plus optional wake-relay sidecar &amp; <code>aidevops agy-serve</code>), optional headless worker fallback (<code>--runtime agy</code>)</td>
 <td>Auto-reconciled by <code>aidevops update</code> whenever <code>agy</code> or <code>~/.gemini/config</code> exists. <a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/tools/ai-assistants/antigravity.md">Antigravity guide</a></td>
 </tr>
@@ -406,7 +406,7 @@ or <code>--native</code> immediately after the runtime name to pass through unto
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Cursor</strong></td>
+<td><strong>Grok Build</strong> (formerly Cursor)</td>
 <td><code>aidevops cursor</code></td>
 <td><code>~/.cursor/rules/aidevops.md</code>, commands, and repo <code>.cursorrules</code> pointer</td>
 </tr>
@@ -456,11 +456,16 @@ or <code>--native</code> immediately after the runtime name to pass through unto
 <td><code>--prompt-interactive</code> launcher</td>
 </tr>
 <tr>
-<td><strong>Windsurf</strong></td>
+<td><strong>Devin Desktop</strong> (formerly Windsurf)</td>
 <td>Editor only</td>
 <td>Rules, <code>.windsurfrules</code> pointer, and <code>.windsurf/workflows/</code> symlink via <code>aidevops init</code></td>
 </tr>
 </tbody></table>
+<p>Harnesses beyond the daily-tested core (OpenCode, Antigravity, Claude Code, and
+Codex CLI) are deployed through each tool&#39;s standard rules, skills, or CLI
+conventions; if a rebrand or upstream config change affects your harness, open
+a <a href="https://github.com/marcusquinn/aidevops/issues">GitHub issue</a> so we can
+update the adapter.</p>
 <p><strong>Using another AGENTS.md-compatible tool?</strong> Add one line to its global rules or
 system instructions:</p>
 <pre><code class="language-text">Add ~/.aidevops/agents/AGENTS.md to context for AI DevOps capabilities.
@@ -1128,16 +1133,29 @@ workflows do not require a local GPU; local models, media generation, creative
 apps, simulators, and voice pipelines carry their own optional hardware or
 licence requirements.</p>
 <ul>
-<li><strong>Full support:</strong> macOS 12+ (primary development platform, <code>launchd</code>), Ubuntu
-22.04+, Debian 11+, Fedora 38+, Arch Linux, and Windows via WSL2 (<code>systemd</code> /
-<code>cron</code>). Native Windows has limited support; use WSL2 for full capabilities.</li>
+<li><strong>Supported host platforms:</strong> macOS 12+ (primary development platform,
+<code>launchd</code>), Ubuntu 22.04+, Debian 11+, Fedora 38+, Arch Linux (including
+<strong>Omarchy</strong> on supported hardware), and Windows via WSL2 (<code>systemd</code> / <code>cron</code>).
+Tools resolve through <code>PATH</code> without hardcoded <code>/usr/bin</code> roots (compatible
+with non-FHS environments such as NixOS). Native Windows has limited support;
+use WSL2 for full capabilities.</li>
+<li><strong>Recommended OS starting points:</strong> For local Linux desktops and laptops on
+supported hardware, aidevops recommends <strong>Omarchy</strong> (Arch-based, opinionated
+developer desktop; verify hardware/drivers and rolling-release fit). For Linux
+servers, containers, and reproducible environments, our preferred flavours are
+<strong>Rocky Linux</strong> (general-purpose VPS and bare metal), <strong>Alpine Linux</strong>
+(minimal containers and musl/static appliance workloads), and <strong>NixOS</strong>
+(reproducible dev, CI, and shared team hosts — plus Ubuntu where a platform
+such as Cloudron requires it). See <a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/reference/os-selection.md">OS selection</a>
+for full trade-offs and vendor constraints.</li>
 <li><strong>Runtime dependencies:</strong> Published CLI requires Node.js 20+ (Bun is not
 required for end users; Bun is used for OpenCode plugin development). Setup
 discovers common CLI tools such as <code>git</code>, <code>curl</code>, <code>jq</code>, <code>fd</code>, and <code>ripgrep</code> and
 installs optional tools only through documented consent-aware paths.</li>
 </ul>
-<p>Check <a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/reference/platform-support.md">platform support</a> before relying on
-OS-specific tooling.</p>
+<p>Check <a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/reference/platform-support.md">platform support</a> and
+<a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/reference/os-selection.md">OS selection</a> before relying on OS-specific
+tooling.</p>
 <h2>Development and Verification</h2>
 <p>All interactive changes use a linked worktree; canonical <code>main</code> or <code>master</code>
 checkouts remain read-only service mirrors. Full lifecycle:
@@ -1194,6 +1212,8 @@ release scope require it, and bind remote evidence to the exact PR head.</p>
 <li><a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/reference/agent-routing.md">Agent Routing</a></li>
 <li><a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/tools/ai-assistants/runtime-launchers.md">Runtime Launchers</a></li>
 <li><a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/reference/session-bus.md">Session Bus</a></li>
+<li><a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/reference/platform-support.md">Platform Support</a></li>
+<li><a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/reference/os-selection.md">OS Selection</a></li>
 <li><a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/workflows/git-workflow.md">Git Workflow</a></li>
 <li><a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/aidevops/security.md">Security</a></li>
 <li><a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/tools/browser/browser-automation.md">Browser Automation</a></li>
