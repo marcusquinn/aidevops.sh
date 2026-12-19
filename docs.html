@@ -617,11 +617,14 @@ aidevops model-accounts-pool rotate PROVIDER   # Switch account immediately on r
 aidevops model-accounts-pool reset-cooldowns   # Clear cooldowns once limits recover
 aidevops stats                                 # 30-day usage summary (models|projects|costs|trend)
 ~/.aidevops/agents/scripts/observability-helper.sh efficiency --days 1 --learning
+~/.aidevops/agents/scripts/observability-helper.sh efficiency --days 1 --cache
 </code></pre>
 <p><code>observability-helper.sh efficiency</code> produces a local
 <a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/reference/observability.md">usage and memory report</a>; <code>--learning</code>
 checks retained signals for repeated corrections without publishing
-conversations or calling a model.</p>
+conversations or calling a model. <code>--cache</code> shows <a href="https://github.com/marcusquinn/aidevops/blob/main/.agents/reference/observability.md#openai-prompt-cache">OpenCode 2 OpenAI cache
+reuse</a> and which
+parts of the prompt changed on requests with large uncached inputs.</p>
 <h3>Autonomous operations</h3>
 <pre><code class="language-bash">aidevops pulse status               # Consent layers, active workers, and supervised repos
 aidevops pulse start                # Start session-based Pulse (stop to pause)
