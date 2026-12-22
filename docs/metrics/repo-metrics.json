@@ -1,7 +1,7 @@
 {
   "schema": "aidevops.repo-metrics.v1",
   "schema_version": 1,
-  "generated_at": "2026-10-18T15:54:48Z",
+  "generated_at": "2026-12-22T10:59:10Z",
   "tool": {
     "name": "aidevops repo-metrics",
     "version": "1.0.0"
@@ -11,10 +11,10 @@
     "slug": "marcusquinn/aidevops.sh"
   },
   "summary": {
-    "source_files": 32,
-    "code": 36384,
-    "comments": 126,
-    "blanks": 959,
+    "source_files": 36,
+    "code": 36846,
+    "comments": 180,
+    "blanks": 1000,
     "languages": 9,
     "dependencies": 0
   },
@@ -22,55 +22,55 @@
     {
       "name": "JSON",
       "files": 2,
-      "code": 29378,
+      "code": 29422,
       "comments": 0,
       "blanks": 0,
-      "percentage": 80.74,
+      "percentage": 79.85,
       "color": "#292929"
     },
     {
       "name": "CSS",
       "files": 1,
-      "code": 2512,
-      "comments": 36,
-      "blanks": 458,
-      "percentage": 6.9,
+      "code": 2590,
+      "comments": 37,
+      "blanks": 471,
+      "percentage": 7.03,
       "color": "#563d7c"
     },
     {
       "name": "HTML",
       "files": 3,
-      "code": 2106,
-      "comments": 23,
-      "blanks": 56,
-      "percentage": 5.79,
+      "code": 2370,
+      "comments": 25,
+      "blanks": 65,
+      "percentage": 6.43,
       "color": "#e34c26"
     },
     {
       "name": "JavaScript",
       "files": 1,
-      "code": 996,
-      "comments": 51,
-      "blanks": 119,
-      "percentage": 2.74,
+      "code": 1007,
+      "comments": 54,
+      "blanks": 120,
+      "percentage": 2.73,
       "color": "#f1e05a"
     },
     {
       "name": "Python",
       "files": 2,
-      "code": 580,
+      "code": 583,
       "comments": 5,
       "blanks": 96,
-      "percentage": 1.59,
+      "percentage": 1.58,
       "color": "#3572A5"
     },
     {
       "name": "Markdown",
-      "files": 14,
-      "code": 544,
+      "files": 16,
+      "code": 559,
       "comments": 0,
-      "blanks": 211,
-      "percentage": 1.5,
+      "blanks": 219,
+      "percentage": 1.52,
       "color": "#083fa1"
     },
     {
@@ -79,16 +79,16 @@
       "code": 163,
       "comments": 0,
       "blanks": 3,
-      "percentage": 0.45,
+      "percentage": 0.44,
       "color": "#6e7781"
     },
     {
       "name": "YAML",
-      "files": 4,
-      "code": 90,
-      "comments": 11,
-      "blanks": 16,
-      "percentage": 0.25,
+      "files": 6,
+      "code": 137,
+      "comments": 59,
+      "blanks": 26,
+      "percentage": 0.37,
       "color": "#cb171e"
     },
     {
